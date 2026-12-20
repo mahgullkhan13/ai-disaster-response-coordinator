@@ -148,4 +148,3 @@ It is intended for research, experimentation and demonstration purposes only. It
 
 Computer Science Graduate | University of London
 
-[LinkedIn](https://www.linkedin.com/in/mahgull-asif-khan/)
