@@ -1,61 +1,151 @@
+
 # AI Disaster Response Coordinator
 
-A multimodal AI prototype designed to analyse emergency incident information from text, images and audio and produce a structured incident assessment to support emergency prioritisation.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)
+![Gradio](https://img.shields.io/badge/Gradio-FF7C00?logo=gradio&logoColor=white)
+![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
+
+A multimodal AI prototype that integrates natural language processing, computer vision, speech recognition and large language models to generate structured emergency incident assessments.
+
+## Problem Statement
+
+During disasters, emergency information may arrive through multiple sources, including written reports, images and audio recordings. Manually analysing these different sources can make incident assessment and prioritisation challenging.
+
+This project explores how multimodal artificial intelligence can combine these information sources into a unified, structured incident assessment to support emergency response decision-making.
 
 ## Project Overview
 
-The AI Disaster Response Coordinator processes multimodal emergency information from text, image and audio inputs. Information extracted from these different modalities is combined and analysed to produce a structured incident assessment.
+Developed as a final-year Computer Science project at the University of London, the AI Disaster Response Coordinator integrates multiple pre-trained AI models into a unified multimodal processing pipeline.
 
-The prototype was developed and evaluated using Flood, Fire and Earthquake emergency scenarios.
+The system extracts information from text, images and audio, combines the extracted information and generates structured incident assessments using a large language model.
 
-## Main Features
+The prototype was developed and evaluated across three emergency scenarios:
 
-- Text, image and audio input processing
-- Audio transcription using Whisper
+- Flood
+- Fire
+- Earthquake
+
+## Key Features
+
+- Multimodal text, image and audio processing
+- Automated speech recognition using Whisper
 - Image caption generation using BLIP
 - Multimodal information fusion
-- LLM-based incident analysis
-- Severity and priority assessment
+- LLM-based incident analysis using TinyLlama
+- Incident severity and priority assessment
+- Structured output generation
 - Output validation and safety checks
-- Gradio web interface
-- Evaluation across Flood, Fire and Earthquake scenarios
+- Interactive Gradio web interface
 - Missing-modality testing
+- Human-review mechanisms
 
-## Repository Contents
+## System Architecture
 
-- `AI_Disaster_Response_Coordinator.ipynb` – complete project implementation and evaluation notebook
-- `sample_data/` – sample image and audio files used for testing
-- `sample_data/README.md` – description of the supplied sample data
+```mermaid
+flowchart TD
+    A[Text Input] --> D[Multimodal Information Fusion]
+    B[Audio Input] --> E[Whisper - Speech Recognition]
+    C[Image Input] --> F[BLIP - Image Captioning]
+    E --> D
+    F --> D
+    D --> G[TinyLlama - Incident Analysis]
+    G --> H[Output Validation and Safety Checks]
+    H --> I[Structured Incident Assessment]
+```
 
-## Running the Project
+## Technologies and AI Models
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming and pipeline implementation |
+| PyTorch | Deep learning model execution |
+| OpenAI Whisper | Audio transcription and speech recognition |
+| BLIP | Image understanding and caption generation |
+| TinyLlama-1.1B-Chat | Incident analysis and structured response generation |
+| Hugging Face Transformers | Pre-trained model integration |
+| Gradio | Interactive user interface |
+| Google Colab | Development and experimentation environment |
+
+## Implementation
+
+The project combines several AI components into an integrated processing pipeline:
+
+1. Process textual emergency incident reports.
+2. Transcribe audio recordings using Whisper.
+3. Generate descriptive image captions using BLIP.
+4. Combine information extracted from the available input modalities.
+5. Generate an incident assessment using TinyLlama.
+6. Apply output validation and safety checks.
+7. Present the assessment through an interactive Gradio interface.
+
+## Evaluation
+
+The prototype was evaluated across Flood, Fire and Earthquake scenarios, including cases with missing input modalities.
+
+The evaluation focused on:
+
+- Multimodal information processing
+- Structured output validity
+- Incident assessment generation
+- Behaviour when input modalities are unavailable
+- Safety validation and human-review requirements
+
+The evaluation identified limitations in reliable structured output generation, highlighting the importance of output validation and human oversight in safety-critical AI applications.
+
+## Repository Structure
+
+```text
+ai-disaster-response-coordinator/
+│
+├── AI_Disaster_Response_Coordinator.ipynb
+├── sample_data/
+│   ├── Sample images
+│   ├── Sample audio recordings
+│   └── README.md
+├── .gitignore
+└── README.md
+```
+
+## Getting Started
 
 The project was developed and tested using Google Colab.
 
-1. Open `AI_Disaster_Response_Coordinator.ipynb` in Google Colab.
-2. Upload the required image and audio test files to the Colab session **before running the cells that reference them**. Files are provided in the `sample_data` folder of this repository.
-3. Run the notebook cells in order from top to bottom.
-4. Allow the required dependencies and AI models to install and initialise.
-5. The notebook processes the uploaded text, image and audio inputs through the multimodal pipeline.
-6. Run the Gradio interface section to launch the interactive prototype.
-7. The Gradio interface can then be used to provide multimodal incident inputs and generate an incident assessment.
- > **Important:** The required sample image and audio files must be uploaded to the Google Colab session before running the cells that reference them. The necessary files are provided in the `sample_data` folder. Running those cells without the required files will result in file-not-found errors.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mahgullkhan13/ai-disaster-response-coordinator/blob/main/AI_Disaster_Response_Coordinator.ipynb)
+
+1. Open the project notebook in Google Colab.
+2. Upload the required image and audio files from the `sample_data` directory.
+3. Run the notebook cells sequentially.
+4. Allow the required dependencies and pre-trained models to install and initialise.
+5. Run the multimodal processing pipeline.
+6. Execute the Gradio interface section to launch the interactive prototype.
+
+> **Important:** Upload the required sample files before executing notebook cells that reference them to avoid file-not-found errors.
 
 ## Sample Data
 
-Representative image and audio inputs for Flood, Fire and Earthquake scenarios are included in the `sample_data` folder.
+Representative image and audio inputs for Flood, Fire and Earthquake scenarios are provided in the `sample_data` directory to support reproducibility and demonstration.
 
-These files are provided so that example scenarios from the project can be reproduced when running the notebook in Google Colab.
+## Limitations and Future Improvements
 
-## Technologies
+- Improve structured output reliability.
+- Evaluate more capable language models.
+- Expand the emergency scenario dataset.
+- Improve robustness when input modalities are missing.
+- Strengthen output validation and safety mechanisms.
+- Conduct broader quantitative performance evaluation.
 
-- Python
-- Google Colab
-- Gradio
-- OpenAI Whisper
-- BLIP
-- Hugging Face Transformers
-- PyTorch
+## Disclaimer
 
-## Important Note
+This system is an academic research prototype developed as part of a final-year Computer Science project.
 
-This system is an academic prototype developed as part of a final-year university project. It is intended for research, evaluation and demonstration purposes and is not designed for operational use in real-world emergency response.
+It is intended for research, experimentation and demonstration purposes only. It is not designed or validated for operational use in real-world emergency response.
+
+## Author
+
+**Mahgull Khan**
+
+Computer Science Graduate | University of London
+
+[LinkedIn](https://www.linkedin.com/in/mahgull-asif-khan/)
