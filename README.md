@@ -183,6 +183,6 @@ All real-world emergency response decisions must remain under qualified human su
 
 ## Author
 
-**Mahgull Asif Khan**
+**Mahgull Khan**
 
 Computer Science Graduate | University of London
