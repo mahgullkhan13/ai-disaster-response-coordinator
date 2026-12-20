@@ -140,23 +140,47 @@ As part of continued development, the language model was subsequently upgraded t
 
 This iterative development process provided opportunities to investigate language model behaviour, output consistency, hallucinations and the challenges associated with safety-critical AI applications.
 
-## Evaluation
 
-The original prototype was evaluated across Flood, Fire and Earthquake scenarios, including cases with missing input modalities.
+## Evaluation and Results
 
-The evaluation focused on:
+The initial TinyLlama-based prototype was evaluated across 12 test cases involving Flood, Fire and Earthquake scenarios, including missing input modalities.
 
-- Multimodal information processing
-- Structured output validity
-- Incident assessment generation
-- Behaviour when input modalities are unavailable
-- Safety validation and human-review requirements
+### Quantitative Results
 
-Further experimentation with the updated prototype explored its behaviour across emergency and non-emergency inputs.
+| Evaluation Metric | Result |
+|---|---:|
+| Total test cases | 12 |
+| Valid outputs | 1/12 |
+| Valid output rate | 8.33% |
+| Cases requiring human review | 11/12 |
+| Human-review rate | 91.67% |
 
-Testing highlighted challenges associated with factual grounding, severity classification and reliable structured output generation.
+The evaluation identified limitations in structured output reliability, highlighting the importance of automated validation and human oversight.
 
-Automated output validation does not guarantee factual accuracy or appropriate emergency prioritisation. These findings highlight the importance of human oversight in safety-critical AI applications.
+### Qwen Model Iteration
+
+The language model was subsequently upgraded from TinyLlama-1.1B-Chat to Qwen2.5-1.5B.
+
+The quantitative results above relate to the original TinyLlama implementation. Comparative quantitative results for Qwen are not reported here.
+
+## Failure Analysis
+
+| Technical Challenge | Description |
+|---|---|
+| LLM hallucinations | Generation of unsupported incident details |
+| Severity classification | Potential incorrect emergency severity assessments |
+| Factual grounding | Inconsistencies between input evidence and generated assessments |
+| Structured output | Difficulty consistently generating valid response formats |
+| Missing modalities | Reduced information available for incident assessment |
+| Output validation | Structural validity does not guarantee factual accuracy |
+
+### Key Engineering Lessons
+
+- Validate both output structure and factual accuracy.
+- Ground generated assessments in available multimodal evidence.
+- Maintain human oversight in safety-critical applications.
+- Conduct comparative testing before claiming model performance improvements.
+
 
 ## Repository Structure
 
