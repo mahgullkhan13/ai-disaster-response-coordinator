@@ -4,6 +4,7 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
 ![Hugging Face](https://img.shields.io/badge/Hugging%20Face-FFD21E?logo=huggingface&logoColor=black)
+![Qwen](https://img.shields.io/badge/Qwen2.5--1.5B-615CED)
 ![Gradio](https://img.shields.io/badge/Gradio-FF7C00?logo=gradio&logoColor=white)
 ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?logo=googlecolab&logoColor=white)
 
@@ -17,15 +18,17 @@ This project explores how multimodal artificial intelligence can combine these i
 
 ## Project Overview
 
-Developed as a final-year Computer Science project at the University of London, the AI Disaster Response Coordinator integrates multiple pre-trained AI models into a unified multimodal processing pipeline.
+Originally developed as a final-year Computer Science project at the University of London, the AI Disaster Response Coordinator integrates multiple pre-trained AI models into a unified multimodal processing pipeline.
 
 The system extracts information from text, images and audio, combines the extracted information and generates structured incident assessments using a large language model.
 
-The prototype was developed and evaluated across three emergency scenarios:
+The original prototype was developed and evaluated across three emergency scenarios:
 
 - Flood
 - Fire
 - Earthquake
+
+The prototype was subsequently extended through further model experimentation and interface development.
 
 ## Key Features
 
@@ -33,13 +36,15 @@ The prototype was developed and evaluated across three emergency scenarios:
 - Automated speech recognition using Whisper
 - Image caption generation using BLIP
 - Multimodal information fusion
-- LLM-based incident analysis using TinyLlama
-- Incident severity and priority assessment
-- Structured output generation
-- Output validation and safety checks
+- LLM-based incident analysis using Qwen2.5-1.5B
+- Incident severity classification and priority assessment
+- Colour-coded severity indicators
+- Structured emergency assessment generation
+- Downloadable incident summary reports
+- Automated output validation and safety checks
+- System status and human-review indicators
 - Interactive Gradio web interface
 - Missing-modality testing
-- Human-review mechanisms
 
 ## System Architecture
 
@@ -50,9 +55,11 @@ flowchart TD
     C[Image Input] --> F[BLIP - Image Captioning]
     E --> D
     F --> D
-    D --> G[TinyLlama - Incident Analysis]
+    D --> G[Qwen2.5-1.5B - Incident Analysis]
     G --> H[Output Validation and Safety Checks]
     H --> I[Structured Incident Assessment]
+    I --> J[Gradio Interface]
+    J --> K[Downloadable Incident Summary]
 ```
 
 ## Technologies and AI Models
@@ -63,9 +70,9 @@ flowchart TD
 | PyTorch | Deep learning model execution |
 | OpenAI Whisper | Audio transcription and speech recognition |
 | BLIP | Image understanding and caption generation |
-| TinyLlama-1.1B-Chat | Incident analysis and structured response generation |
+| Qwen2.5-1.5B | Incident analysis and structured response generation |
 | Hugging Face Transformers | Pre-trained model integration |
-| Gradio | Interactive user interface |
+| Gradio | Interactive web interface |
 | Google Colab | Development and experimentation environment |
 
 ## Implementation
@@ -76,13 +83,36 @@ The project combines several AI components into an integrated processing pipelin
 2. Transcribe audio recordings using Whisper.
 3. Generate descriptive image captions using BLIP.
 4. Combine information extracted from the available input modalities.
-5. Generate an incident assessment using TinyLlama.
+5. Generate an incident assessment using Qwen2.5-1.5B.
 6. Apply output validation and safety checks.
-7. Present the assessment through an interactive Gradio interface.
+7. Display the assessment through an interactive Gradio interface.
+8. Provide a downloadable incident summary and human-review status.
+
+## Structured Incident Assessment
+
+The application presents the generated assessment through the following components:
+
+- Incident summary
+- Severity level
+- Priority recommendation
+- Reasoning
+- System validation status
+- Human-review requirement
+- Downloadable incident summary
+
+The interface uses colour-coded severity indicators to visually communicate the model's assessment.
+
+## Model Iteration
+
+The initial academic prototype utilised TinyLlama-1.1B-Chat for incident analysis and structured response generation.
+
+As part of continued development, the language model was subsequently upgraded to Qwen2.5-1.5B to explore an alternative approach to incident analysis and structured output generation.
+
+This iterative development process provided opportunities to investigate language model behaviour, output consistency, hallucinations and the challenges associated with safety-critical AI applications.
 
 ## Evaluation
 
-The prototype was evaluated across Flood, Fire and Earthquake scenarios, including cases with missing input modalities.
+The original prototype was evaluated across Flood, Fire and Earthquake scenarios, including cases with missing input modalities.
 
 The evaluation focused on:
 
@@ -92,7 +122,11 @@ The evaluation focused on:
 - Behaviour when input modalities are unavailable
 - Safety validation and human-review requirements
 
-The evaluation identified limitations in reliable structured output generation, highlighting the importance of output validation and human oversight in safety-critical AI applications.
+Further experimentation with the updated prototype explored its behaviour across emergency and non-emergency inputs.
+
+Testing highlighted challenges associated with factual grounding, severity classification and reliable structured output generation.
+
+Automated output validation does not guarantee factual accuracy or appropriate emergency prioritisation. These findings highlight the importance of human oversight in safety-critical AI applications.
 
 ## Repository Structure
 
@@ -129,22 +163,26 @@ Representative image and audio inputs for Flood, Fire and Earthquake scenarios a
 
 ## Limitations and Future Improvements
 
+- Improve factual grounding and reduce language model hallucinations.
 - Improve structured output reliability.
-- Evaluate more capable language models.
-- Expand the emergency scenario dataset.
+- Reduce incorrect severity classifications and false emergency alerts.
+- Strengthen output validation and human-review mechanisms.
+- Evaluate and compare alternative language models.
+- Expand the emergency and non-emergency scenario dataset.
 - Improve robustness when input modalities are missing.
-- Strengthen output validation and safety mechanisms.
 - Conduct broader quantitative performance evaluation.
+- Explore deployment and computational optimisation.
 
 ## Disclaimer
 
-This system is an academic research prototype developed as part of a final-year Computer Science project.
+This system is an academic research prototype originally developed as part of a final-year Computer Science project.
 
 It is intended for research, experimentation and demonstration purposes only. It is not designed or validated for operational use in real-world emergency response.
 
+All real-world emergency response decisions must remain under qualified human supervision.
+
 ## Author
 
-**Mahgull Khan**
+**Mahgull Asif Khan**
 
 Computer Science Graduate | University of London
-
