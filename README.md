@@ -62,6 +62,36 @@ flowchart TD
     J --> K[Downloadable Incident Summary]
 ```
 
+
+## Application Demonstration
+
+### Interactive Gradio Interface
+
+The application supports written incident reports, audio recordings and image inputs through an interactive web interface.
+
+![Gradio Interface](screenshots/gradio-interface.png)
+
+### Multimodal Incident Assessment
+
+Example earthquake scenario demonstrating audio transcription, image captioning, severity classification and structured incident assessment.
+
+![Earthquake Assessment](screenshots/earthquake-assessment.png)
+
+### Missing-Modality Testing
+
+Example of audio processing and low-severity classification when no image is supplied.
+
+![Low Severity Assessment](screenshots/low-severity-assessment.png)
+
+### Complete Application Interface
+
+The interface includes AI processing results, emergency assessments, downloadable incident summaries, system status and human-review indicators.
+
+![Full Application Interface](screenshots/full-interface.png)
+
+> These screenshots demonstrate prototype behaviour and do not establish the factual accuracy or operational reliability of generated assessments.
+
+
 ## Technologies and AI Models
 
 | Technology | Purpose |
