@@ -143,43 +143,83 @@ This iterative development process provided opportunities to investigate languag
 
 ## Evaluation and Results
 
-The initial TinyLlama-based prototype was evaluated across 12 test cases involving Flood, Fire and Earthquake scenarios, including missing input modalities.
+### Evaluation Methodology
 
-### Quantitative Results
+The Qwen2.5-1.5B-based prototype was evaluated using a dataset of 12 test cases covering three simulated disaster scenarios:
+
+- Flood
+- Fire
+- Earthquake
+
+The dataset included four severity categories: Low, Medium, High and Critical.
+
+The evaluation assessed severity classification, structured output validity and the system's handling of different input modalities.
+
+### Quantitative Results – Qwen2.5-1.5B
 
 | Evaluation Metric | Result |
 |---|---:|
 | Total test cases | 12 |
-| Valid outputs | 1/12 |
-| Valid output rate | 8.33% |
-| Cases requiring human review | 11/12 |
-| Human-review rate | 91.67% |
+| Correct severity predictions | 6/12 |
+| Severity accuracy | 50% |
+| Valid outputs | 12/12 |
+| Valid output rate | 100% |
+| Human-review cases | 0/12 |
+| Human-review rate | 0% |
 
-The evaluation identified limitations in structured output reliability, highlighting the importance of automated validation and human oversight.
+**Key Finding:** Although all 12 generated assessments passed the structural output validation checks, only six matched the expected severity classification. This demonstrates that valid output formatting does not necessarily indicate correct emergency assessment.
 
-### Qwen Model Iteration
+### Missing-Modality Evaluation
 
-The language model was subsequently upgraded from TinyLlama-1.1B-Chat to Qwen2.5-1.5B.
+The system was additionally tested using seven different combinations of audio, image and text inputs.
 
-The quantitative results above relate to the original TinyLlama implementation. Comparative quantitative results for Qwen are not reported here.
+| Evaluation Metric | Result |
+|---|---:|
+| Total test conditions | 7 |
+| Valid outputs | 7/7 |
+| Valid output rate | 100% |
+| Correct severity predictions | 0/7 |
+| Severity accuracy | 0% |
+| Human-review cases | 0/7 |
 
-## Failure Analysis
+These results highlight the limitations of severity classification when one or more input modalities are unavailable.
 
-| Technical Challenge | Description |
+### Initial Model Selection – TinyLlama vs Qwen
+
+TinyLlama-1.1B-Chat was initially explored for incident analysis and structured response generation.
+
+The initial evaluation identified the following limitations:
+
+- Severity accuracy: 0%
+- Human-review rate: 91.67%
+
+The language model was subsequently replaced with Qwen2.5-1.5B-Instruct and evaluated using the 12-case test dataset.
+
+The recorded Qwen results demonstrated higher severity accuracy and improved structured output validity compared with the initial TinyLlama evaluation.
+
+The two model evaluations should be interpreted within the limitations of the available test results.
+
+## Failure Analysis and Engineering Insights
+
+Testing identified several challenges associated with using small language models for safety-critical incident assessment.
+
+| Challenge | Observed Limitation |
 |---|---|
-| LLM hallucinations | Generation of unsupported incident details |
-| Severity classification | Potential incorrect emergency severity assessments |
-| Factual grounding | Inconsistencies between input evidence and generated assessments |
-| Structured output | Difficulty consistently generating valid response formats |
-| Missing modalities | Reduced information available for incident assessment |
-| Output validation | Structural validity does not guarantee factual accuracy |
+| Severity misclassification | Incorrect severity predictions despite valid output formatting |
+| LLM hallucinations | Generation of incident details not fully supported by input evidence |
+| Factual grounding | Inconsistencies between extracted information and generated assessments |
+| Missing modalities | Reduced severity classification reliability when input sources were unavailable |
+| Output validation | Structurally valid responses could still contain incorrect assessments |
+| Human oversight | The evaluation highlighted the need for human-review mechanisms when model confidence or factual reliability is insufficient |
 
 ### Key Engineering Lessons
 
-- Validate both output structure and factual accuracy.
-- Ground generated assessments in available multimodal evidence.
-- Maintain human oversight in safety-critical applications.
-- Conduct comparative testing before claiming model performance improvements.
+- Structured output validation and factual accuracy must be evaluated separately.
+- Multimodal information fusion requires reliable grounding in the available evidence.
+- Missing input modalities can significantly affect severity classification.
+- Automated validation alone is insufficient for safety-critical applications.
+- Human oversight is essential when AI-generated assessments may influence emergency response decisions.
+- Model upgrades should be supported by systematic comparative evaluation.
 
 
 ## Repository Structure
